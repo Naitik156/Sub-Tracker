@@ -1,0 +1,760 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0F766E;
+    --primary-light: #14B8A6;
+    --secondary: #F59E0B;
+    --bg: #FAFAF9;
+    --card: #FFFFFF;
+    --text: #1C1917;
+    --text-light: #57534E;
+    --border: #E7E5E4;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 50%, #FEF3C7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInDown 0.8s ease;
+}
+
+.logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.tagline {
+    color: var(--text-light);
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.nav-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    animation: fadeIn 0.5s ease;
+}
+
+.breadcrumb-item {
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.2s;
+    font-weight: 500;
+}
+
+.breadcrumb-item:hover {
+    color: var(--primary);
+}
+
+.breadcrumb-item.active {
+    color: var(--primary);
+}
+
+.breadcrumb-separator {
+    color: var(--border);
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    opacity: 0.08;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top right;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+/* Subject-specific backgrounds */
+.card.subject-physics::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%230F766E' opacity='1'%3E%3C!-- Atom structure --%3E%3Ccircle cx='100' cy='100' r='8' fill='%230F766E'/%3E%3Cellipse cx='100' cy='100' rx='50' ry='20' fill='none' stroke='%230F766E' stroke-width='2'/%3E%3Cellipse cx='100' cy='100' rx='20' ry='50' fill='none' stroke='%230F766E' stroke-width='2'/%3E%3Cellipse cx='100' cy='100' rx='40' ry='40' fill='none' stroke='%230F766E' stroke-width='2' transform='rotate(45 100 100)'/%3E%3Ccircle cx='150' cy='100' r='6' fill='%2314B8A6'/%3E%3Ccircle cx='50' cy='100' r='6' fill='%2314B8A6'/%3E%3Ccircle cx='100' cy='50' r='6' fill='%2314B8A6'/%3E%3Ccircle cx='128' cy='128' r='6' fill='%2314B8A6'/%3E%3C!-- Wave --%3E%3Cpath d='M20 160 Q40 150 60 160 T100 160 T140 160 T180 160' stroke='%230F766E' stroke-width='2' fill='none' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+    width: 220px;
+    height: 220px;
+}
+
+.card.subject-botany::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%2310B981'%3E%3C!-- Plant stem --%3E%3Cpath d='M100 200 Q100 150 100 100' stroke='%2310B981' stroke-width='4' fill='none'/%3E%3C!-- Main leaf --%3E%3Cpath d='M100 100 Q70 80 60 60 Q65 50 80 55 Q90 60 100 70 Q110 60 120 55 Q135 50 140 60 Q130 80 100 100 Z' fill='%2310B981' opacity='0.7'/%3E%3C!-- Left branch and leaves --%3E%3Cpath d='M100 130 Q80 120 70 115' stroke='%2310B981' stroke-width='3' fill='none'/%3E%3Cpath d='M70 115 Q55 105 50 95 Q53 88 63 90 Q70 95 70 100 Z' fill='%2315803D' opacity='0.6'/%3E%3C!-- Right branch and leaves --%3E%3Cpath d='M100 160 Q120 150 130 145' stroke='%2310B981' stroke-width='3' fill='none'/%3E%3Cpath d='M130 145 Q145 135 150 125 Q147 118 137 120 Q130 125 130 130 Z' fill='%2315803D' opacity='0.6'/%3E%3C!-- Veins --%3E%3Cpath d='M100 70 L95 60 M100 70 L105 60 M100 75 L90 68 M100 75 L110 68' stroke='%23065F46' stroke-width='1' opacity='0.4'/%3E%3C!-- Flower --%3E%3Ccircle cx='100' cy='50' r='8' fill='%23FDE047'/%3E%3Ccircle cx='95' cy='42' r='5' fill='%23F59E0B' opacity='0.8'/%3E%3Ccircle cx='105' cy='42' r='5' fill='%23F59E0B' opacity='0.8'/%3E%3Ccircle cx='92' cy='50' r='5' fill='%23F59E0B' opacity='0.8'/%3E%3Ccircle cx='108' cy='50' r='5' fill='%23F59E0B' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+.card.subject-zoology::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23F59E0B'%3E%3C!-- DNA helix --%3E%3Cpath d='M60 40 Q80 60 100 60 T140 60' stroke='%23F59E0B' stroke-width='3' fill='none'/%3E%3Cpath d='M60 80 Q80 100 100 100 T140 100' stroke='%23F59E0B' stroke-width='3' fill='none'/%3E%3Cpath d='M60 120 Q80 140 100 140 T140 140' stroke='%23F59E0B' stroke-width='3' fill='none'/%3E%3Cpath d='M60 160 Q80 180 100 180 T140 180' stroke='%23F59E0B' stroke-width='3' fill='none'/%3E%3Cpath d='M60 40 Q80 20 100 20 T140 20' stroke='%23F59E0B' stroke-width='3' fill='none'/%3E%3C!-- Base pairs --%3E%3Cline x1='75' y1='50' x2='125' y2='50' stroke='%23DC2626' stroke-width='2'/%3E%3Cline x1='75' y1='90' x2='125' y2='90' stroke='%23DC2626' stroke-width='2'/%3E%3Cline x1='75' y1='130' x2='125' y2='130' stroke='%23DC2626' stroke-width='2'/%3E%3Cline x1='75' y1='170' x2='125' y2='170' stroke='%23DC2626' stroke-width='2'/%3E%3C!-- Heart symbol --%3E%3Cpath d='M160 60 Q160 50 170 50 Q180 50 180 60 Q180 75 160 85 Q140 75 140 60 Q140 50 150 50 Q160 50 160 60 Z' fill='%23EF4444' opacity='0.6'/%3E%3C!-- Cell --%3E%3Ccircle cx='45' cy='100' r='25' fill='none' stroke='%23F59E0B' stroke-width='2' opacity='0.5'/%3E%3Ccircle cx='45' cy='100' r='8' fill='%23DC2626' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+.card.subject-mathematics::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%238B5CF6'%3E%3C!-- Grid --%3E%3Cpath d='M50 50 L50 150 M70 50 L70 150 M90 50 L90 150 M110 50 L110 150 M130 50 L130 150 M150 50 L150 150' stroke='%238B5CF6' stroke-width='1' opacity='0.3' fill='none'/%3E%3Cpath d='M50 50 L150 50 M50 70 L150 70 M50 90 L150 90 M50 110 L150 110 M50 130 L150 130 M50 150 L150 150' stroke='%238B5CF6' stroke-width='1' opacity='0.3' fill='none'/%3E%3C!-- Parabola --%3E%3Cpath d='M60 140 Q100 60 140 140' stroke='%238B5CF6' stroke-width='3' fill='none'/%3E%3C!-- Pi symbol --%3E%3Ctext x='160' y='50' font-size='30' fill='%238B5CF6' opacity='0.5'%3Eπ%3C/text%3E%3C!-- Equation elements --%3E%3Ccircle cx='165' cy='100' r='15' fill='none' stroke='%238B5CF6' stroke-width='2' opacity='0.4'/%3E%3Cline x1='150' y1='100' x2='180' y2='100' stroke='%238B5CF6' stroke-width='2' opacity='0.4'/%3E%3Cline x1='165' y1='85' x2='165' y2='115' stroke='%238B5CF6' stroke-width='2' opacity='0.4'/%3E%3C!-- Geometric shapes --%3E%3Cpath d='M30 170 L45 140 L60 170 Z' fill='%238B5CF6' opacity='0.3'/%3E%3Crect x='140' y='155' width='30' height='30' fill='none' stroke='%238B5CF6' stroke-width='2' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+.card.subject-physical-chemistry::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%236366F1'%3E%3C!-- Beaker --%3E%3Cpath d='M70 50 L70 120 Q70 140 90 145 L110 145 Q130 140 130 120 L130 50 Z' fill='none' stroke='%236366F1' stroke-width='3'/%3E%3Cpath d='M65 50 L135 50' stroke='%236366F1' stroke-width='3'/%3E%3C!-- Liquid --%3E%3Cpath d='M72 100 L72 120 Q72 137 90 142 L110 142 Q128 137 128 120 L128 100 Z' fill='%236366F1' opacity='0.3'/%3E%3C!-- Bubbles --%3E%3Ccircle cx='85' cy='115' r='4' fill='%23A5B4FC' opacity='0.6'/%3E%3Ccircle cx='100' cy='110' r='5' fill='%23A5B4FC' opacity='0.6'/%3E%3Ccircle cx='115' cy='118' r='3' fill='%23A5B4FC' opacity='0.6'/%3E%3Ccircle cx='95' cy='125' r='3' fill='%23A5B4FC' opacity='0.6'/%3E%3C!-- Molecules --%3E%3Ccircle cx='160' cy='60' r='8' fill='%236366F1' opacity='0.5'/%3E%3Ccircle cx='175' cy='75' r='6' fill='%238B5CF6' opacity='0.5'/%3E%3Ccircle cx='145' cy='75' r='6' fill='%238B5CF6' opacity='0.5'/%3E%3Cline x1='160' y1='68' x2='175' y2='75' stroke='%236366F1' stroke-width='2'/%3E%3Cline x1='160' y1='68' x2='145' y2='75' stroke='%236366F1' stroke-width='2'/%3E%3C!-- Thermodynamic cycle --%3E%3Cpath d='M140 140 L160 140 L160 160 L140 160 Z' fill='none' stroke='%236366F1' stroke-width='2' opacity='0.4'/%3E%3Cpath d='M145 135 L150 145' stroke='%236366F1' stroke-width='2' opacity='0.4'/%3E%3Cpath d='M165 145 L160 135' stroke='%236366F1' stroke-width='2' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+.card.subject-organic-chemistry::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%238B5CF6'%3E%3C!-- Benzene ring --%3E%3Cpolygon points='100,50 130,70 130,110 100,130 70,110 70,70' fill='none' stroke='%238B5CF6' stroke-width='3'/%3E%3Ccircle cx='100' cy='90' r='25' fill='none' stroke='%238B5CF6' stroke-width='2' opacity='0.4' stroke-dasharray='5,5'/%3E%3C!-- Carbon atoms --%3E%3Ccircle cx='100' cy='50' r='6' fill='%238B5CF6'/%3E%3Ccircle cx='130' cy='70' r='6' fill='%238B5CF6'/%3E%3Ccircle cx='130' cy='110' r='6' fill='%238B5CF6'/%3E%3Ccircle cx='100' cy='130' r='6' fill='%238B5CF6'/%3E%3Ccircle cx='70' cy='110' r='6' fill='%238B5CF6'/%3E%3Ccircle cx='70' cy='70' r='6' fill='%238B5CF6'/%3E%3C!-- Functional groups --%3E%3Ctext x='100' y='35' text-anchor='middle' font-size='14' fill='%238B5CF6' font-weight='bold'%3ECH₃%3C/text%3E%3Ctext x='145' y='73' text-anchor='start' font-size='14' fill='%23A78BFA'%3EOH%3C/text%3E%3C!-- Additional molecules --%3E%3Ccircle cx='160' cy='150' r='8' fill='%238B5CF6' opacity='0.4'/%3E%3Ccircle cx='175' cy='165' r='6' fill='%23A78BFA' opacity='0.4'/%3E%3Ccircle cx='145' cy='165' r='6' fill='%23A78BFA' opacity='0.4'/%3E%3Cline x1='160' y1='158' x2='175' y2='165' stroke='%238B5CF6' stroke-width='2' opacity='0.4'/%3E%3Cline x1='160' y1='158' x2='145' y2='165' stroke='%238B5CF6' stroke-width='2' opacity='0.4'/%3E%3Cline x1='175' y1='165' x2='145' y2='165' stroke='%238B5CF6' stroke-width='2' opacity='0.4' stroke-dasharray='5,3'/%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+.card.subject-inorganic-chemistry::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23EC4899'%3E%3C!-- Crystal lattice structure --%3E%3Ccircle cx='70' cy='70' r='8' fill='%23EC4899'/%3E%3Ccircle cx='130' cy='70' r='8' fill='%2306B6D4'/%3E%3Ccircle cx='70' cy='130' r='8' fill='%2306B6D4'/%3E%3Ccircle cx='130' cy='130' r='8' fill='%23EC4899'/%3E%3Ccircle cx='100' cy='100' r='8' fill='%23A855F7'/%3E%3C!-- Bonds --%3E%3Cline x1='70' y1='70' x2='130' y2='70' stroke='%23EC4899' stroke-width='2'/%3E%3Cline x1='70' y1='70' x2='70' y2='130' stroke='%23EC4899' stroke-width='2'/%3E%3Cline x1='130' y1='70' x2='130' y2='130' stroke='%23EC4899' stroke-width='2'/%3E%3Cline x1='70' y1='130' x2='130' y2='130' stroke='%23EC4899' stroke-width='2'/%3E%3Cline x1='70' y1='70' x2='100' y2='100' stroke='%23EC4899' stroke-width='2' stroke-dasharray='3,3'/%3E%3Cline x1='130' y1='70' x2='100' y2='100' stroke='%23EC4899' stroke-width='2' stroke-dasharray='3,3'/%3E%3Cline x1='70' y1='130' x2='100' y2='100' stroke='%23EC4899' stroke-width='2' stroke-dasharray='3,3'/%3E%3Cline x1='130' y1='130' x2='100' y2='100' stroke='%23EC4899' stroke-width='2' stroke-dasharray='3,3'/%3E%3C!-- Outer layer --%3E%3Ccircle cx='50' cy='50' r='6' fill='%23DB2777' opacity='0.5'/%3E%3Ccircle cx='150' cy='50' r='6' fill='%23DB2777' opacity='0.5'/%3E%3Ccircle cx='50' cy='150' r='6' fill='%23DB2777' opacity='0.5'/%3E%3Ccircle cx='150' cy='150' r='6' fill='%23DB2777' opacity='0.5'/%3E%3C!-- Periodic table reference --%3E%3Crect x='155' y='155' width='35' height='35' rx='3' fill='none' stroke='%23EC4899' stroke-width='2' opacity='0.5'/%3E%3Ctext x='172' y='168' text-anchor='middle' font-size='16' fill='%23EC4899' font-weight='bold'%3ENa%3C/text%3E%3Ctext x='172' y='182' text-anchor='middle' font-size='10' fill='%23EC4899'%3E11%3C/text%3E%3C/g%3E%3C/svg%3E");
+    width: 200px;
+    height: 220px;
+}
+
+/* Chapter page subject backgrounds */
+.chapter-page {
+    position: relative;
+}
+
+.chapter-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.03;
+    z-index: -1;
+    background-size: 400px;
+    background-repeat: repeat;
+    pointer-events: none;
+}
+
+.chapter-page.subject-botany::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='leaf' x='0' y='0' width='200' height='200' patternUnits='userSpaceOnUse'%3E%3Cpath d='M100 50 Q80 70 70 100 Q80 130 100 150 Q120 130 130 100 Q120 70 100 50 Z' fill='%2310B981' opacity='0.5'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23leaf)'/%3E%3C/svg%3E");
+}
+
+.chapter-page.subject-physics::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='atom' x='0' y='0' width='200' height='200' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='100' cy='100' r='40' fill='none' stroke='%230F766E' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='5' fill='%230F766E'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23atom)'/%3E%3C/svg%3E");
+}
+
+.chapter-page.subject-mathematics::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='grid' x='0' y='0' width='50' height='50' patternUnits='userSpaceOnUse'%3E%3Cpath d='M50 0 L0 0 L0 50' fill='none' stroke='%238B5CF6' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='400' fill='url(%23grid)'/%3E%3C/svg%3E");
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+.card:hover::after {
+    opacity: 0.15;
+    transform: scale(1.05);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.progress-container {
+    margin-top: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 999px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Chapter status badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.status-strong {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.status-badge.status-moderate {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.status-badge.status-weak {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+}
+
+/* Detail view */
+.detail-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    animation: scaleIn 0.5s ease;
+}
+
+.detail-header {
+    margin-bottom: 2rem;
+}
+
+.detail-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.task-table td {
+    padding: 1rem;
+    background: var(--bg);
+    border: none;
+}
+
+.task-table tr td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.task-table tr td:last-child {
+    border-radius: 0 8px 8px 0;
+    text-align: right;
+}
+
+.task-label {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.checkbox-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.custom-checkbox {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.star-rating {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+}
+
+.star {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #D1D5DB;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.star.filled {
+    color: var(--secondary);
+}
+
+.star:hover {
+    transform: scale(1.2);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    font-family: 'Manrope', sans-serif;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 118, 110, 0.3);
+}
+
+.btn-secondary {
+    background: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #D6D3D1;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: scaleIn 0.5s ease;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    animation: scaleIn 0.3s ease;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
+
+/* Exam selection page */
+.exam-card {
+    text-align: center;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.exam-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Social links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--card);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    color: var(--primary);
+}
+
+.social-link svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Edit mode styles */
+.edit-toggle-btn {
+    padding: 0.75rem 1rem;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.edit-toggle-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.edit-toggle-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.edit-mode-banner {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    animation: fadeIn 0.5s ease;
+}
+
+.chapter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chapter-title {
+    flex: 1;
+}
+
+.chapter-edit-input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    outline: none;
+}
+
+.delete-chapter-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--danger);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.delete-chapter-btn:hover {
+    background: #DC2626;
+    transform: scale(1.1);
+}
+
+.add-chapter-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    border: 2px dashed var(--border);
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(20, 184, 166, 0.05));
+}
+
+.add-chapter-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.add-chapter-form {
+    min-height: auto;
+}
+
+/* Toast notifications */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--text);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    animation: slideInUp 0.3s ease;
+    z-index: 2000;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .detail-card {
+        padding: 1.5rem;
+    }
+
+    .task-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .star {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .exam-icon {
+        font-size: 3rem;
+    }
+
+    .edit-toggle-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+    }
+
+    .toast {
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+    }
+}
